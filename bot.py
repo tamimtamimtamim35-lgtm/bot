@@ -1,20 +1,20 @@
-import logging
-from telegram import Update
-from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
-
-logging.basicConfig(
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-    level=logging.INFO
-)
+from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await context.bot.send_message(chat_id=update.effective_chat.id, text="I'm a bot, please talk to me!")
+    # এখানে আপনার চ্যানেলের নাম এবং লিংক দিন
+    keyboard = [
+        [
+            InlineKeyboardButton("Channel 1", url="https://t.me/Tamim1Tamim"),
+            InlineKeyboardButton("Channel 2", url="https://t.me/Tamim20Tamim")
+        ]
+    ]
+    reply_markup = InlineKeyboardMarkup(keyboard)
+    await update.message.reply_text('স্বাগতম! চ্যানেলগুলোতে জয়েন করুন:', reply_markup=reply_markup)
 
-if __name__ == '__main__':
-    application = ApplicationBuilder().token('9200750760:AAFpRUAzSF62Fu98H4hmT2iHN77fCwElz8I').build()
-    
-    start_handler = CommandHandler('start', start)
-    application.add_handler(start_handler)
-    
+if name == 'main':
+    # '9200750760:AAFpRUAzSF62Fu98H4hmT2iHN77fCwElz8I' এর জায়গায় আপনার বোটের টোকেনটি বসান
+    application = ApplicationBuilder().token('YOUR_BOT_TOKEN').build()
+    application.add_handler(CommandHandler('start', start))
     application.run_polling()
   
