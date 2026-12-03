@@ -1,7 +1,7 @@
 from telegram import Update, ReplyKeyboardMarkup, KeyboardButton
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
 
-TOKEN = '9030626445:AAHkn26J1k-bgRaJoilV0IO-IBAlkaCkoXw'
+TOKEN = '9030626445:AAFxCSPoRY7qKXPsGsguLyCpNP5m2wXJOEY'
 CHANNEL_ID = '@Tamim1Tamim'
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
