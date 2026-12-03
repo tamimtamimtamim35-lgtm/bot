@@ -1,18 +1,20 @@
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
-from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+from telegram import Update
+from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
+
+CHANNEL_ID = '@Tamim1Tamim'  # আপনার চ্যানেলের ইউজারনেম
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    keyboard = [
-        [
-            InlineKeyboardButton("Channel 1", url="https://t.me/Tamim1Tamim"),
-            InlineKeyboardButton("Channel 2", url="https://t.me/Tamim20Tamim"),
-        ]
-    ]
-    reply_markup = InlineKeyboardMarkup(keyboard)
-    await update.message.reply_text('স্বাগতম! চ্যানেলগুলোতে জয়েন করুন:', reply_markup=reply_markup)
+    user_id = update.effective_user.id
+    try:
+        member = await context.bot.get_chat_member(chat_id=CHANNEL_ID, user_id=user_id)
+        if member.status in ['member', 'administrator', 'creator']:
+            await update.message.reply_text("স্বাগতম! আপনার কাঙ্ক্ষিত ফাইলটি নিচে দেওয়া হলো।")
+        else:
+            await update.message.reply_text("ফাইলটি পেতে আগে আমাদের চ্যানেলে জয়েন করুন।")
+    except Exception as e:
+        await update.message.reply_text("সদস্যতা যাচাই করতে সমস্যা হচ্ছে।")
 
-if __name__ == '__main__':
-    application = ApplicationBuilder().token('9200750760:AAFpRUAzSF62Fu98H4hmT2iHN77fCwElz8I').build()
+if name == 'main':
+    application = ApplicationBuilder().token('9200750760:AAFpRUAzSF62Fu98H4hmT2iHN77fCwElz8I').build() # আপনার বটের টোকেন
     application.add_handler(CommandHandler('start', start))
     application.run_polling()
-    
