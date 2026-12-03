@@ -2,7 +2,7 @@ import logging
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, CallbackQueryHandler
 
-TOKEN = '9108638283:AAH33Thoi0rrH6W63SEn0VS51L870JP6Ags'
+TOKEN = '9108638283:AAEHoM78xml8BVMkdYvyWLBB63MII3xlek4'
 CHANNEL_ID = '@Tamim1Tamim'
 
 logging.basicConfig(
@@ -16,7 +16,10 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         [InlineKeyboardButton("Verify Membership", callback_data='verify')]
     ]
     reply_markup = InlineKeyboardMarkup(keyboard)
-    await update.message.reply_text('ফাইলটি পেতে প্রথমে আমাদের চ্যানেলে জয়েন করুন এবং নিচে ভেরিফাই বাটনে চাপ দিন:', reply_markup=reply_markup)
+    await update.message.reply_text(
+        'ফাইলটি পেতে প্রথমে আমাদের চ্যানেলে জয়েন করুন এবং নিচে ভেরিফাই বাটনে চাপ দিন:',
+        reply_markup=reply_markup
+    )
 
 async def check_membership(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
