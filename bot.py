@@ -1,30 +1,45 @@
-from telegram import Update, ReplyKeyboardMarkup, KeyboardButton
-from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
+import logging
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, CallbackQueryHandler
 
-TOKEN = '9030626445:AAFxCSPoRY7qKXPsGsguLyCpNP5m2wXJOEY'
+TOKEN = '9108638283:AAH33Thoi0rrH6W63SEn0VS51L870JP6Ags'
 CHANNEL_ID = '@Tamim1Tamim'
 
+logging.basicConfig(
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    level=logging.INFO
+)
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user_id = update.effective_user.id
+    keyboard = [
+        [InlineKeyboardButton("Join Channel", url="https://t.me/Tamim1Tamim")],
+        [InlineKeyboardButton("Verify Membership", callback_data='verify')]
+    ]
+    reply_markup = InlineKeyboardMarkup(keyboard)
+    await update.message.reply_text('ফাইলটি পেতে প্রথমে আমাদের চ্যানেলে জয়েন করুন এবং নিচে ভেরিফাই বাটনে চাপ দিন:', reply_markup=reply_markup)
+
+async def check_membership(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = update.callback_query
+    await query.answer()
+    
+    user_id = query.from_user.id
     try:
         member = await context.bot.get_chat_member(chat_id=CHANNEL_ID, user_id=user_id)
         if member.status in ['member', 'administrator', 'creator']:
-            keyboard = [
-                [KeyboardButton("⬆️ UPLOAD FILE"), KeyboardButton("📁 MY FILE")],
-                [KeyboardButton("➕ ADD CHANNEL"), KeyboardButton("➖ DEL CHANNEL")],
-                [KeyboardButton("🗑️ DELETE FILE")],
-                [KeyboardButton("📢 BROADCAST"), KeyboardButton("👥 TOTAL USER")],
-                [KeyboardButton("🚫 BAN USER"), KeyboardButton("🔄 RE-VERIFY")]
-            ]
-            reply_markup = ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
-            await update.message.reply_text("স্বাগতম! আপনার কাঙ্খিত ফাইলটি নিচে দেওয়া হলো।", reply_markup=reply_markup)
+            await query.edit_message_text(text="ধন্যবাদ! আপনার ভেরিফিকেশন সফল হয়েছে। এই নিন আপনার কাঙ্ক্ষিত ফাইল।")
         else:
-            await update.message.reply_text("ফাইলটি পেতে আগে আমাদের চ্যানেলে জয়েন করুন!")
+            await query.edit_message_text(text="আপনি এখনো চ্যানেলে জয়েন করেননি। দয়া করে জয়েন করে আবার চেষ্টা করুন।")
     except Exception as e:
-        await update.message.reply_text("সদস্যতা যাচাই করতে সমস্যা হচ্ছে।")
+        await query.edit_message_text(text="ভেরিফিকেশন করতে সমস্যা হচ্ছে। নিশ্চিত করুন বটি চ্যানেলে অ্যাডমিন হিসেবে আছে।")
 
 if __name__ == '__main__':
     application = ApplicationBuilder().token(TOKEN).build()
-    application.add_handler(CommandHandler('start', start))
+    
+    start_handler = CommandHandler('start', start)
+    verify_handler = CallbackQueryHandler(check_membership, pattern='verify')
+    
+    application.add_handler(start_handler)
+    application.add_handler(verify_handler)
+    
     application.run_polling()
     
