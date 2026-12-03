@@ -1,7 +1,7 @@
 from telegram import Update
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler
 
-CHANNEL_ID = '@Tamim1Tamim' # আপনার চ্যানেলের ইউজারনেম
+CHANNEL_ID = '@Tamim1Tamim'
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
@@ -14,7 +14,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         await update.message.reply_text("সদস্যতা যাচাই করতে সমস্যা হচ্ছে।")
 
-if name == 'main':
-    application = ApplicationBuilder().token('9200750760:AAG5MejppbArOkmfxG4iTP2FzKqjEXNLcp8:AAFpRUAzSF62Fu98H4hmT2iHN77FcWElz8l').build()
+if __name__ == '__main__':
+    application = ApplicationBuilder().token('9200750760:AAG5MejppbArOKmfxG4iTP2FzKqjEXNLcp8:AAFPRAUzSF62Fu98H4hmT2iHN77FcWElz8l').build()
     application.add_handler(CommandHandler('start', start))
     application.run_polling()
+    
