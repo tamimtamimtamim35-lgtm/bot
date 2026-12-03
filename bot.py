@@ -14,8 +14,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         await update.message.reply_text("সদস্যতা যাচাই করতে সমস্যা হচ্ছে।")
 
-if __name__ == '__main__':
-    application = ApplicationBuilder().token('9200750760:AAFpRUAzSF62Fu98H4hmT2iHN77FcWElz8l').build()
+if name == 'main':
+    application = ApplicationBuilder().token('9200750760:AAG5MejppbArOkmfxG4iTP2FzKqjEXNLcp8:AAFpRUAzSF62Fu98H4hmT2iHN77FcWElz8l').build()
     application.add_handler(CommandHandler('start', start))
     application.run_polling()
-    
