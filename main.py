@@ -3,7 +3,7 @@ from aiogram import Bot, Dispatcher, F, types
 from aiogram.filters import Command
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-API_TOKEN = '9030626445:AAFTEkfBWuluHTKsgzc2pO8xSwTIFKW6tc'
+API_TOKEN = '9030626445:AAFCo0Szm7CqaXOgrPtYJKQz-K0hN71ryf0'
 CHANNEL_ID = '@Tamim1Tamim'
 
 bot = Bot(token=API_TOKEN)
