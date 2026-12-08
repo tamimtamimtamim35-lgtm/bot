@@ -3,8 +3,8 @@ from aiogram import Bot, Dispatcher, F, types
 from aiogram.filters import Command
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-API_TOKEN = '9030626445:AAFCo0Szm7CqaXOgrPtYJKQz-K0hN71ryf0'
-ADMIN_ID = 7517326894  # আপনার টেলিগ্রাম আইডি
+API_TOKEN = 'YOUR_BOT_TOKEN'
+ADMIN_ID = 7517326894
 
 bot = Bot(token=API_TOKEN)
 dp = Dispatcher()
@@ -44,5 +44,6 @@ async def view_users(callback: types.CallbackQuery):
 async def main():
     await dp.start_polling(bot)
 
-if name == "main":
+if __name__ == "__main__":
     asyncio.run(main())
+    
