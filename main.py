@@ -3,7 +3,7 @@ from aiogram import Bot, Dispatcher, F, types
 from aiogram.filters import Command
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-API_TOKEN = 'YOUR_BOT_TOKEN'
+API_TOKEN = '9030626445:AAFG6GjminfmzQ5vDmIXv9eJyiKEG4Y66_w'
 ADMIN_ID = 7517326894
 
 bot = Bot(token=API_TOKEN)
