@@ -4,58 +4,41 @@ from aiogram.filters import Command
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 API_TOKEN = '9030626445:AAFCo0Szm7CqaXOgrPtYJKQz-K0hN71ryf0'
-CHANNEL_ID = '@Tamim1Tamim'
-ADMIN_ID = 123456789  # আপনার টেলিগ্রাম আইডি এখানে দিন
+ADMIN_ID = 7517326894 # আপনার টেলিগ্রাম আইডি বসান
 
 bot = Bot(token=API_TOKEN)
 dp = Dispatcher()
 
-def get_main_keyboard(is_admin=False):
+def get_admin_keyboard():
     keyboard = [
-        [InlineKeyboardButton(text="ভিজিট চ্যানেল", url=f"https://t.me/Tamim1Tamim")],
-        [InlineKeyboardButton(text="ফাইল আপলোড", callback_data="upload_file")],
-        [InlineKeyboardButton(text="আমার ফাইল", callback_data="my_files")],
-        [InlineKeyboardButton(text="হেল্প", callback_data="help_callback")]
+        [InlineKeyboardButton(text="📁 ফাইল ম্যানেজমেন্ট", callback_data="manage_files")],
+        [InlineKeyboardButton(text="👥 ইউজার লিস্ট", callback_data="view_users")],
+        [InlineKeyboardButton(text="broadcast ব্রডকাস্ট", callback_data="broadcast_msg")]
     ]
-    if is_admin:
-        keyboard.append([InlineKeyboardButton(text="📊 মোট ইউজার", callback_data="count_users")])
     return InlineKeyboardMarkup(inline_keyboard=keyboard)
 
 @dp.message(Command("start"))
 async def start_handler(message: types.Message):
-    is_admin = message.from_user.id == ADMIN_ID
+    if message.from_user.id != ADMIN_ID:
+        await message.answer("এই বটের কার্যক্রম শুধুমাত্র অনুমোদিত অ্যাডমিনের জন্য।")
+        return
     await message.answer(
-        "স্বাগতম! আপনার প্রয়োজনীয় অপশনটি বেছে নিন:",
-        reply_markup=get_main_keyboard(is_admin)
+        "স্বাগতম অ্যাডমিন! আপনার কন্ট্রোল প্যানেল:",
+        reply_markup=get_admin_keyboard()
     )
 
-@dp.callback_query(F.data == "upload_file")
-async def upload_file(callback: types.CallbackQuery):
-    await callback.message.answer("ফাইল আপলোড করার জন্য ফাইলটি এখানে পাঠান।")
+@dp.callback_query(F.data == "manage_files")
+async def manage_files(callback: types.CallbackQuery):
+    await callback.message.answer("ফাইল আপলোড এবং ডিলিট করার অপশন এখানে থাকবে।")
     await callback.answer()
 
-@dp.callback_query(F.data == "my_files")
-async def my_files(callback: types.CallbackQuery):
-    await callback.message.answer("আপনার কোনো সংরক্ষিত ফাইল নেই।")
-    await callback.answer()
-
-@dp.callback_query(F.data == "help_callback")
-async def help_callback(callback: types.CallbackQuery):
-    await callback.message.answer("সহায়তার জন্য অ্যাডমিনের সাথে যোগাযোগ করুন।")
-    await callback.answer()
-
-@dp.callback_query(F.data == "count_users")
-async def count_users(callback: types.CallbackQuery):
-    if callback.from_user.id != ADMIN_ID:
-        await callback.answer("এই অপশনটি শুধুমাত্র অ্যাডমিনের জন্য।", show_alert=True)
-        return
-    # এখানে ইউজার কাউন্ট লজিক বসবে
-    await callback.message.answer("মোট ইউজারের সংখ্যা: ১ জন (টেস্ট)")
+@dp.callback_query(F.data == "view_users")
+async def view_users(callback: types.CallbackQuery):
+    await callback.message.answer("মোট রেজিস্টার্ড ইউজারের তালিকা এখানে শো করবে।")
     await callback.answer()
 
 async def main():
     await dp.start_polling(bot)
 
-if __name__ == "__main__":
+if name == "main":
     asyncio.run(main())
-    
