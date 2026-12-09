@@ -2,7 +2,7 @@ from telegram import Update, ReplyKeyboardMarkup, KeyboardButton
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, MessageHandler, filters
 
 TOKEN = '9030626445:AAGw4www7pyx3wDnV3kC7tuwPNoWNE32v7Y'
-CHANNEL_ID = 'Tamim1Tamim' # চ্যানেলের ইউজারনেম
+CHANNEL_ID = '7517326894' # চ্যানেলের ইউজারনেম
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user_id = update.effective_user.id
