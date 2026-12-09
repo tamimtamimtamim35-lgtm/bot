@@ -1,7 +1,7 @@
 from telegram import Update, ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove
 from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, MessageHandler, filters
 
-TOKEN = '9030626445:AAH64CkAILzcKmSF9qGFz65M3qqfGtSTqmw'
+TOKEN = '9030626445:AAH8GhTTKjMBmr4Pt__tQ8gG3IgbVnc04zM'
 CHANNEL_ID = '@Tamim1Tamim'
 OWNER_ID = 7517326894
 
