@@ -7,9 +7,7 @@ from telegram.ext import (
     ApplicationBuilder, ContextTypes, CommandHandler, MessageHandler, CallbackQueryHandler, filters,
 )
 
-TOKEN = (
-    "9030626445:AAGjEFUWu5vqN6qSQspbXXQiPzNh_puPJVo"
-)
+TOKEN = ("9030626445:AAEDzo0nCR13W_GBHdKXObkxgP8NHTopjT0")
 CHANNEL_ID = "@Tamim1Tamim"
 OWNER_ID = 7517326894
 
