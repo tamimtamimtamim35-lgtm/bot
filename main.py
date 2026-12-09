@@ -1,11 +1,3 @@
-from telegram import Update
-from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, MessageHandler, CallbackQueryHandler, filters
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup
-
-TOKEN = 'from telegram Update, InlineKeyboardButton, InlineKeyboardMarkup
-from telegram.ext import (
-    ApplicationBuilder, ContextTypes, CommandHandler, MessageHandler, CallbackQueryHandler, filters,
-)
 
 TOKEN = ("9030626445:AAEDzo0nCR13W_GBHdKXObkxgP8NHTopjT0")
 CHANNEL_ID = "@Tamim1Tamim"
