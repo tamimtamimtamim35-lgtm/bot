@@ -1,1 +1,1 @@
-aiogram
+requirements.txt
