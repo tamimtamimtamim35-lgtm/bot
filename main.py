@@ -1,9 +1,9 @@
-from telegram import Update, ReplyKeyboardMarkup, KeyboardButton, ReplyKeyboardRemove
-from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, MessageHandler, filters
+from telegram import Update, ReplyKeyboardMarkup, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, MessageHandler, CallbackQueryHandler, filters
 
-TOKEN = '9030626445:AAH8GhTTKjMBmr4Pt__tQ8gG3IgbVnc04zM'
-CHANNEL_ID = '@Tamim1Tamim'
-OWNER_ID = 7517326894
+TOKEN = '9030626445:AAGjEFUWu5vqN6qSQspbXXQiPzNh_puPJVo'  # আপনার BotFather থেকে পাওয়া টোকেন দিন
+CHANNEL_ID = '@Tamim1Tamim'  # আপনার চ্যানেলের ইউজারনেম
+OWNER_ID = 7517326894  # আপনার টেলিগ্রাম আইডি
 
 async def is_member(update: Update, context: ContextTypes.DEFAULT_TYPE) -> bool:
     try:
@@ -13,61 +13,43 @@ async def is_member(update: Update, context: ContextTypes.DEFAULT_TYPE) -> bool:
         return False
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    if not await is_member(update, context):
-        await update.message.reply_text("ফাইলটি পেতে আগে আমাদের চ্যানেলে জয়েন করুন!")
-        return
-
     keyboard = [
-        [KeyboardButton("⬆️ UPLOAD FILE"), KeyboardButton("📁 MY FILE")],
-        [KeyboardButton("+ ADD CHANNEL"), KeyboardButton("— DEL CHANNEL")],
-        [KeyboardButton("🗑️ DELETE FILE")],
-        [KeyboardButton("📢 BROADCAST"), KeyboardButton("👥 TOTAL USER")],
-        [KeyboardButton("🚫 BAN USER"), KeyboardButton("🔄 RE-VERIFY")]
+        [InlineKeyboardButton("⬆️ UPLOAD FILE", callback_data="upload")],
+        [InlineKeyboardButton("+ ADD CHANNEL", callback_data="add_channel")],
+        [InlineKeyboardButton("MY FILE", callback_data="my_file")]
     ]
-    reply_markup = ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
-    await update.message.reply_text("স্বাগতম! আপনার কাঙ্খিত ফাইলটি নিচে দেওয়া হলো।", reply_markup=reply_markup)
+    reply_markup = InlineKeyboardMarkup(keyboard)
+    await update.message.reply_text("স্বাগতম! আপনার ফিচারটি বেছে নিন:", reply_markup=reply_markup)
 
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user_id = update.effective_user.id
-
-    # মালিকানাধীন চেক
-    if user_id != OWNER_ID:
-        return
+    query = update.callback_query
+    await query.answer()
 
     if not await is_member(update, context):
-        await update.message.reply_text("এই ফিচারটি ব্যবহার করতে প্রথমে আমাদের চ্যানেলে জয়েন করুন!")
+        await query.edit_message_text(f"এই ফিচারটি ব্যবহার করতে প্রথমে আমাদের চ্যানেলে জয়েন করুন: {CHANNEL_ID}")
         return
 
-    text = update.message.text
-    if text == "⬆️ UPLOAD FILE":
-        await update.message.reply_text("ফাইল আপলোড করুন। ফাইলটি প্রসেস করে লিঙ্ক দেওয়া হবে।")
-    elif text == "📁 MY FILE":
-        await update.message.reply_text("আপনার সংরক্ষিত ফাইলগুলোর তালিকা এখানে দেখানো হবে।")
-    elif text == "+ ADD CHANNEL":
-        await update.message.reply_text("চ্যানেল যোগ করার প্রক্রিয়া চালু হয়েছে।")
-    elif text == "— DEL CHANNEL":
-        await update.message.reply_text("চ্যানেল ডিলিট করার প্রক্রিয়া চালু হয়েছে।")
-    elif text == "🗑️ DELETE FILE":
-        await update.message.reply_text("ফাইল ডিলিট করার জন্য ফাইলের আইডি পাঠান।")
-    elif text == "📢 BROADCAST":
-        await update.message.reply_text("ব্রডকাস্ট মেসেজটি লিখুন।")
-    elif text == "👥 TOTAL USER":
-        await update.message.reply_text("বট ব্যবহারকারী মোট সদস্যের সংখ্যা।")
-    elif text == "🚫 BAN USER":
-        await update.message.reply_text("ব্যান করার জন্য ইউজারের আইডি পাঠান।")
-    elif text == "🔄 RE-VERIFY":
-        await update.message.reply_text("আপনার সদস্য পদ নতুন করে যাচাই করা হয়েছে।")
+    if query.data == "upload":
+        await query.edit_message_text("ফাইল আপলোড করুন। ফাইলটি প্রসেস করে লিঙ্ক দেওয়া হবে।")
+    elif query.data == "add_channel":
+        await query.edit_message_text("চ্যানেল যোগ করার প্রক্রিয়া চালু হয়েছে। অনুগ্রহ করে আপনার চ্যানেলের ইউজারনেম পাঠান (যেমন: @ChannelUsername)।")
+    elif query.data == "my_file":
+        await query.edit_message_text("এখনো কোনো ফাইল প্রসেস করা হয়নি।")
 
-async def file_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    if update.message.effective_user.id != OWNER_ID:
+async def handle_document(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if not await is_member(update, context):
+        await update.message.reply_text(f"ফিচারটি ব্যবহার করতে চ্যানেলে জয়েন করুন: {CHANNEL_ID}")
         return
 
-    await update.message.reply_text("ফাইলটি সফলভাবে গ্রহণ করা হয়েছে! ফাইল লিঙ্ক: [সংরক্ষিত ফাইল]")
+    file_unique_id = update.message.document.file_unique_id
+    # ফাইল প্রসেসিং লজিক এখানে যুক্ত হবে
+    await update.message.reply_text(f"ফাইলটি সফলভাবে প্রসেস করা হয়েছে!\nআপনার ফাইল আইডি: {file_unique_id}")
 
-if __name__ == '__main__':
+if name == 'main':
     application = ApplicationBuilder().token(TOKEN).build()
+
     application.add_handler(CommandHandler('start', start))
-    application.add_handler(MessageHandler(filters.TEXT & (~filters.COMMAND), button_handler))
-    application.add_handler(MessageHandler(filters.PHOTO | filters.Document.ALL | filters.VIDEO, file_handler))
+    application.add_handler(CallbackQueryHandler(button_handler))
+    application.add_handler(MessageHandler(filters.Document.ALL & ~filters.COMMAND, handle_document))
+
     application.run_polling()
-    
