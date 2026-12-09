@@ -8,7 +8,7 @@ from telegram.ext import (
     filters,
 )
 
-TOKEN = "9030626445:AAGjEFUWu5vqN6qSQspbXXQiPZnh_puPJVo"
+TOKEN = "9030626445:AAH_hofuO9biBNoRkqQ52aex7INa5-GxinE"
 CHANNEL_ID = "@Tamim1Tamim"
 OWNER_ID = 7517326894
 
