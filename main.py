@@ -1,49 +1,30 @@
-import asyncio
-from aiogram import Bot, Dispatcher, F, types
-from aiogram.filters import Command
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
+from telegram import Update, ReplyKeyboardMarkup, KeyboardButton
+from telegram.ext import ApplicationBuilder, ContextTypes, CommandHandler, MessageHandler, filters
 
-API_TOKEN = '9030626445:AAFG6GjminfmzQ5vDmIXv9eJyiKEG4Y66_w'
-ADMIN_ID = 7517326894
+TOKEN = '9030626445:AAGw4www7pyx3wDnV3kC7tuwPNoWNE32v7Y'  # এখানে আপনার বোটের টোকেনটি বসান
+CHANNEL_ID = '@Tamim1Tamim'          # আপনার চ্যানেলের ইউজারনেম
 
-bot = Bot(token=API_TOKEN)
-dp = Dispatcher()
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_id = update.effective_user.id
+    try:
+        member = await context.bot.get_chat_member(chat_id=CHANNEL_ID, user_id=user_id)
+        if member.status in ['member', 'administrator', 'creator']:
+            # মেনু বাটনগুলো তৈরি করা হচ্ছে
+            keyboard = [
+                [KeyboardButton("⬆️ UPLOAD FILE"), KeyboardButton("📁 MY FILE")],
+                [KeyboardButton("➕ ADD CHANNEL"), KeyboardButton("➖ DEL CHANNEL")],
+                [KeyboardButton("🗑️ DELETE FILE")],
+                [KeyboardButton("📢 BROADCAST"), KeyboardButton("👥 TOTAL USER")],
+                [KeyboardButton("🚫 BAN USER"), KeyboardButton("🔄 RE-VERIFY")]
+            ]
+            reply_markup = ReplyKeyboardMarkup(keyboard, resize_keyboard=True)
+            await update.message.reply_text("স্বাগতম! আপনার কাঙ্ক্ষিত ফাইলটি নিচে দেওয়া হলো।", reply_markup=reply_markup)
+        else:
+            await update.message.reply_text("ফাইলটি পেতে আগে আমাদের চ্যানেলে জয়েন করুন!")
+    except Exception as e:
+        await update.message.reply_text("সদস্যতা যাচাই করতে সমস্যা হচ্ছে।")
 
-def get_admin_keyboard():
-    keyboard = [
-        [
-            InlineKeyboardButton(text="📁 ফাইল ম্যানেজমেন্ট", callback_data="manage_files"),
-            InlineKeyboardButton(text="👥 ইউজার লিস্ট", callback_data="view_users"),
-        ],
-        [
-            InlineKeyboardButton(text="📢 ব্রডকাস্ট", callback_data="broadcast_msg")
-        ]
-    ]
-    return InlineKeyboardMarkup(inline_keyboard=keyboard)
-
-@dp.message(Command("start"))
-async def start_handler(message: types.Message):
-    if message.from_user.id != ADMIN_ID:
-        await message.answer("এই বটের কার্যক্রম শুধুমাত্র অনুমোদিত অ্যাডমিনের জন্য")
-        return
-    await message.answer(
-        "স্বাগতম অ্যাডমিন! আপনার কন্ট্রোল প্যানেল:",
-        reply_markup=get_admin_keyboard()
-    )
-
-@dp.callback_query(F.data == "manage_files")
-async def manage_files(callback: types.CallbackQuery):
-    await callback.message.answer("ফাইল আপলোড এবং ডিলিট করার অপশন এখানে থাকবে।")
-    await callback.answer()
-
-@dp.callback_query(F.data == "view_users")
-async def view_users(callback: types.CallbackQuery):
-    await callback.message.answer("মোট রেজিস্টার্ড ইউজারের তালিকা এখানে শো করবে।")
-    await callback.answer()
-
-async def main():
-    await dp.start_polling(bot)
-
-if __name__ == "__main__":
-    asyncio.run(main())
-    
+if name == 'main':
+    application = ApplicationBuilder().token(TOKEN).build()
+    application.add_handler(CommandHandler('start', start))
+    application.run_polling()
